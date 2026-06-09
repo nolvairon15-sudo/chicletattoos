@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artista Pro 2.0 – Aprende Tatuaje Realista desde 0 | Chicle Tattoos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0c0a;
+    --ink2: #1a1714;
+    --gold: #c9a84c;
+    --gold2: #e8c97a;
+    --cream: #f5f0e8;
+    --cream2: #ede6d8;
+    --smoke: #2a2520;
+    --red: #b33a2a;
+    --text: #3a3530;
+    --textlight: #7a7068;
+    --white: #fdfaf5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ink);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(13,12,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--ink); font-weight: 600; font-size: 13px;
+    padding: 10px 22px; border-radius: 4px; text-decoration: none; letter-spacing: 0.5px;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold2); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid; place-items: center;
+    padding: 120px 40px 80px;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(179,58,42,0.06) 0%, transparent 60%),
+      var(--ink);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+    padding: 8px 20px; border-radius: 40px; margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 9vw, 110px);
+    line-height: 0.95; letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-size: clamp(18px, 2.5vw, 26px);
+    color: var(--cream2); margin-bottom: 32px; opacity: 0.85;
+  }
+  .hero-desc {
+    max-width: 600px; margin: 0 auto 48px;
+    font-size: 16px; line-height: 1.7; color: #a89e90;
+  }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 64px; }
+  .btn-primary {
+    background: var(--gold); color: var(--ink); font-weight: 700; font-size: 16px;
+    padding: 18px 40px; border-radius: 4px; text-decoration: none; letter-spacing: 0.5px;
+    transition: transform 0.2s, background 0.2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); }
+  .btn-secondary {
+    border: 1px solid rgba(201,168,76,0.4); color: var(--gold); font-weight: 500; font-size: 16px;
+    padding: 18px 32px; border-radius: 4px; text-decoration: none; background: transparent;
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(201,168,76,0.08); }
+  .hero-stats {
+    display: flex; gap: 48px; justify-content: center; flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.07); padding-top: 48px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 42px; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 13px; color: #7a7068; letter-spacing: 1px; margin-top: 4px; }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 100px 40px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
+    color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 40px; margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 5vw, 62px); letter-spacing: 1px;
+    color: var(--white); line-height: 1.05; margin-bottom: 16px;
+  }
+  .section-title span { color: var(--gold); }
+  .section-sub { font-size: 17px; color: #8a8078; line-height: 1.7; max-width: 560px; }
+
+  /* ─── VSL ─── */
+  .vsl-section { background: var(--ink2); border-top: 1px solid rgba(255,255,255,0.05); }
+  .vsl-wrapper { text-align: center; }
+  .vsl-placeholder {
+    margin: 48px auto 0; max-width: 800px;
+    aspect-ratio: 16/9;
+    background: #111;
+    border-radius: 12px;
+    border: 2px dashed rgba(201,168,76,0.3);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    position: relative; overflow: hidden;
+  }
+  .vsl-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(201,168,76,0.05) 0%, transparent 70%);
+  }
+  .vsl-play {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .vsl-play svg { width: 28px; height: 28px; fill: var(--ink); margin-left: 4px; }
+  .vsl-label { color: #7a7068; font-size: 15px; position: relative; z-index: 1; }
+  .vsl-label strong { color: var(--gold); display: block; font-size: 13px; letter-spacing: 2px; margin-bottom: 4px; }
+
+  /* ─── PARA QUIÉN ─── */
+  .para-quien { background: var(--ink); }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 56px; }
+  .card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 12px; padding: 32px 28px;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+  .card-icon {
+    width: 52px; height: 52px; border-radius: 10px;
+    background: rgba(201,168,76,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 20px;
+  }
+  .card h3 { font-size: 18px; font-weight: 600; color: var(--white); margin-bottom: 10px; }
+  .card p { font-size: 14px; color: #8a8078; line-height: 1.6; }
+
+  /* ─── QUÉ APRENDERÁS ─── */
+  .aprende-section { background: #0f0e0c; border-top: 1px solid rgba(255,255,255,0.05); }
+  .aprende-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 56px; }
+  @media(max-width: 768px) { .aprende-grid { grid-template-columns: 1fr; } }
+  .aprende-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .aprende-list li {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px 20px; border-radius: 8px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    font-size: 15px; color: #c4bbb0; line-height: 1.5;
+  }
+  .aprende-list li .check {
+    width: 22px; height: 22px; border-radius: 50%; background: var(--gold);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .aprende-list li .check svg { width: 12px; height: 12px; fill: var(--ink); }
+  .aprende-img-stack { position: relative; }
+  .img-card {
+    border-radius: 12px; overflow: hidden;
+    background: var(--smoke);
+    position: relative;
+  }
+  .img-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ─── IMÁGENES DE ALUMNOS / GALERÍA ─── */
+  .galeria-section { background: var(--ink2); }
+  .galeria-intro { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; margin-bottom: 48px; }
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+  @media(max-width: 600px) { .galeria-grid { grid-template-columns: 1fr 1fr; } }
+  .galeria-item {
+    border-radius: 10px; overflow: hidden;
+    background: var(--smoke);
+    position: relative; cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .galeria-item:hover { transform: scale(1.02); }
+  .galeria-item:nth-child(1) { grid-column: span 2; }
+  .galeria-img {
+    width: 100%; height: 220px; object-fit: cover; display: block;
+    background: linear-gradient(135deg, #1a1714 0%, #2a2520 100%);
+  }
+  .galeria-img-tall { height: 452px; }
+  .galeria-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    padding: 24px 16px 16px;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .galeria-item:hover .galeria-overlay { opacity: 1; }
+  .galeria-overlay span { font-size: 13px; color: var(--gold); font-weight: 600; }
+
+  /* ─── Imágenes simuladas con SVG ─── */
+  .mock-tattoo {
+    width: 100%; height: 100%; min-height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #1a1714 0%, #2a2420 50%, #161310 100%);
+    font-size: 13px; color: #5a5048; font-style: italic; text-align: center; padding: 20px;
+  }
+
+  /* ─── REFERENCIA DE ALUMNOS ─── */
+  .alumnos-section { background: var(--ink); }
+  .alumnos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 48px; }
+  .alumno-card {
+    border-radius: 12px; overflow: hidden;
+    background: var(--smoke);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .alumno-card:hover { transform: translateY(-4px); border-color: rgba(201,168,76,0.25); }
+  .alumno-img {
+    height: 200px;
+    background: linear-gradient(160deg, #252018 0%, #1a1614 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  /* Simulación visual de tatuador trabajando */
+  .alumno-img-label {
+    font-size: 11px; color: rgba(201,168,76,0.5); text-align: center; padding: 12px; font-style: italic;
+  }
+  .alumno-info { padding: 16px; }
+  .alumno-name { font-weight: 600; font-size: 15px; color: var(--white); margin-bottom: 4px; }
+  .alumno-loc { font-size: 12px; color: #6a6058; }
+  .alumno-result {
+    font-size: 13px; color: var(--gold); margin-top: 8px; font-style: italic;
+  }
+
+  /* Imagen placeholder SVG inline */
+  .svg-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 8px;
+  }
+
+  /* ─── TESTIMONIO PLACEHOLDER ─── */
+  .testi-upload {
+    background: rgba(201,168,76,0.05);
+    border: 2px dashed rgba(201,168,76,0.25);
+    border-radius: 12px;
+    height: 200px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    color: #6a6058; font-size: 14px; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .testi-upload:hover { background: rgba(201,168,76,0.08); }
+  .testi-upload .icon { font-size: 32px; opacity: 0.5; }
+
+  /* ─── TEMARIO ─── */
+  .temario-section { background: #0c0b09; }
+  .modulos { display: flex; flex-direction: column; gap: 12px; margin-top: 48px; }
+  .modulo {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px; overflow: hidden;
+  }
+  .modulo-header {
+    padding: 20px 28px;
+    display: flex; align-items: center; gap: 16px; cursor: pointer;
+  }
+  .modulo-num {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--gold); flex-shrink: 0;
+  }
+  .modulo-title { font-weight: 600; font-size: 16px; color: var(--white); flex: 1; }
+  .modulo-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px;
+  }
+  .tag-new { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .tag-hot { background: rgba(179,58,42,0.2); color: #d9705a; }
+  .modulo-body {
+    padding: 0 28px 20px 78px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+  }
+  .modulo-body span { font-size: 14px; color: #8a8078; display: flex; align-items: center; gap: 8px; }
+  .modulo-body span::before { content: '—'; color: rgba(201,168,76,0.4); }
+
+  /* ─── TESTIMONIOS ─── */
+  .testimonios-section { background: var(--ink); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 56px; }
+  .testi-card {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px; padding: 28px; transition: border-color 0.3s;
+  }
+  .testi-card:hover { border-color: rgba(201,168,76,0.2); }
+  .testi-stars { color: var(--gold); font-size: 16px; letter-spacing: 2px; margin-bottom: 16px; }
+  .testi-text { font-size: 15px; color: #b0a598; line-height: 1.7; font-style: italic; margin-bottom: 24px; }
+  .testi-text::before { content: '"'; font-size: 40px; font-family: 'Playfair Display', serif; color: var(--gold); opacity: 0.4; display: block; line-height: 1; margin-bottom: 8px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 16px; color: var(--ink);
+    background: var(--gold); flex-shrink: 0;
+  }
+  .testi-name { font-weight: 600; font-size: 15px; color: var(--white); }
+  .testi-place { font-size: 12px; color: #6a6058; margin-top: 2px; }
+  /* ZONA TUS TESTIMONIOS REALES */
+  .testi-placeholder {
+    background: rgba(201,168,76,0.04);
+    border: 2px dashed rgba(201,168,76,0.2);
+    border-radius: 14px; padding: 40px 28px;
+    text-align: center; color: #6a6058; font-size: 14px; line-height: 1.8;
+  }
+  .testi-placeholder strong { color: var(--gold); display: block; font-size: 16px; margin-bottom: 8px; }
+
+  /* ─── AUTOR ─── */
+  .autor-section { background: var(--ink2); border-top: 1px solid rgba(255,255,255,0.05); }
+  .autor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  @media(max-width: 768px) { .autor-grid { grid-template-columns: 1fr; gap: 40px; } }
+  .autor-img-container {
+    border-radius: 16px; overflow: hidden;
+    background: var(--smoke);
+    aspect-ratio: 3/4; max-width: 380px;
+    border: 1px solid rgba(201,168,76,0.15);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .autor-img-placeholder {
+    text-align: center; color: #5a5048; padding: 40px; font-size: 14px; font-style: italic; line-height: 1.8;
+  }
+  .autor-img-placeholder .photo-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
+  .autor-name { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--white); letter-spacing: 2px; line-height: 1; margin-bottom: 8px; }
+  .autor-title { font-size: 14px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 28px; }
+  .autor-bio { font-size: 16px; color: #9a9088; line-height: 1.8; margin-bottom: 32px; }
+  .autor-logros { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .autor-logros li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: #b0a598; }
+  .autor-logros li::before { content: '✦'; color: var(--gold); font-size: 12px; flex-shrink: 0; }
+
+  /* ─── BONOS ─── */
+  .bonos-section { background: var(--ink); }
+  .bonos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 48px; }
+  .bono-card {
+    border-radius: 12px; padding: 28px;
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    transition: background 0.3s;
+  }
+  .bono-card:hover { background: rgba(201,168,76,0.09); }
+  .bono-icon { font-size: 36px; margin-bottom: 16px; }
+  .bono-tag { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .bono-title { font-size: 18px; font-weight: 600; color: var(--white); margin-bottom: 10px; }
+  .bono-desc { font-size: 14px; color: #8a8078; line-height: 1.6; }
+
+  /* ─── PRECIO / CTA ─── */
+  .precio-section {
+    background: linear-gradient(135deg, #0f0e0c 0%, #1a1612 100%);
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .precio-card {
+    max-width: 560px; margin: 0 auto;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 20px; padding: 56px 48px;
+  }
+  .precio-antes { font-size: 16px; color: #6a6058; text-decoration: line-through; margin-bottom: 8px; }
+  .precio-now { font-family: 'Bebas Neue', sans-serif; font-size: 80px; color: var(--gold); line-height: 1; letter-spacing: 2px; }
+  .precio-currency { font-size: 32px; vertical-align: top; margin-top: 16px; display: inline-block; }
+  .precio-note { font-size: 14px; color: #7a7068; margin: 16px 0 36px; }
+  .precio-includes { list-style: none; text-align: left; margin-bottom: 40px; display: flex; flex-direction: column; gap: 12px; }
+  .precio-includes li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: #c4bbb0; }
+  .precio-includes .tick {
+    width: 22px; height: 22px; background: var(--gold); border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .precio-includes .tick svg { width: 12px; height: 12px; fill: var(--ink); }
+  .cta-btn {
+    display: block; width: 100%; background: var(--gold); color: var(--ink);
+    font-weight: 700; font-size: 18px; letter-spacing: 0.5px;
+    padding: 22px 32px; border-radius: 8px; text-decoration: none;
+    transition: transform 0.2s, background 0.2s; text-align: center;
+  }
+  .cta-btn:hover { background: var(--gold2); transform: translateY(-2px); }
+  .garantia { margin-top: 24px; font-size: 13px; color: #6a6058; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+  /* ─── FAQ ─── */
+  .faq-section { background: var(--ink2); }
+  .faq-list { max-width: 720px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 12px; }
+  .faq-item {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+  }
+  details summary {
+    padding: 20px 24px; cursor: pointer; font-weight: 500; font-size: 16px; color: var(--white);
+    list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }
+  details summary::after { content: '+'; color: var(--gold); font-size: 22px; font-weight: 300; transition: transform 0.3s; }
+  details[open] summary::after { content: '−'; }
+  details p { padding: 0 24px 20px; font-size: 15px; color: #8a8078; line-height: 1.7; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #07070605; border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 48px 40px; text-align: center;
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px; }
+  footer p { font-size: 13px; color: #5a5048; line-height: 1.8; }
+  .footer-links { display: flex; gap: 24px; justify-content: center; margin-top: 20px; }
+  .footer-links a { font-size: 13px; color: #6a6058; text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ─── WHATSAPP FLOAT ─── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    background: #25D366; width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4); text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+  .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width: 768px) {
+    nav { padding: 14px 20px; }
+    section { padding: 72px 20px; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-stats { gap: 24px; }
+    .modulo-body { grid-template-columns: 1fr; padding-left: 24px; }
+    .precio-card { padding: 36px 24px; }
+    .galeria-grid { grid-template-columns: 1fr 1fr; }
+    .galeria-item:nth-child(1) { grid-column: span 2; }
+  }
+  @media(max-width: 480px) {
+    .hero h1 { font-size: 52px; }
+    .galeria-grid { grid-template-columns: 1fr; }
+    .galeria-item:nth-child(1) { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <span class="nav-logo">Chicle Tattoos</span>
+  <a href="#precio" class="nav-cta">Quiero el Curso →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <p class="hero-badge">✦ Academia Digital de Tatuaje</p>
+    <h1>ARTISTA<br><span>PRO 2.0</span></h1>
+    <p class="hero-sub">Paso a Paso — Desde cero hasta profesional</p>
+    <p class="hero-desc">
+      Aprende dibujo realista y tatuaje realista desde cero. Domina retratos y pelaje animal con la metodología probada de <strong>Chicle Tattoos</strong>.
+    </p>
+    <div class="hero-btns">
+      <a href="#precio" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Empezar Ahora
+      </a>
+      <a href="#vsl" class="btn-secondary">Ver Video Presentación ▶</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Alumnos activos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">80+</div>
+        <div class="stat-label">Horas de contenido</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Online y a tu ritmo</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Valoración media</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VSL -->
+<section class="vsl-section" id="vsl">
+  <div class="container">
+    <div class="vsl-wrapper">
+      <p class="section-badge">Video Presentación</p>
+      <h2 class="section-title">Antes de comprar,<br><span>mira esto</span></h2>
+      <p class="section-sub" style="margin: 0 auto;">Chicle Tattoos te explica exactamente qué vas a aprender, cómo funciona el método y por qué este curso cambiará tu nivel como artista.</p>
+
+      <!-- 🎬 AQUÍ VA TU VSL — Reemplaza este bloque con tu iframe de Vimeo/YouTube/Wistia -->
+      <div class="vsl-placeholder" id="vsl-area">
+        <!-- INSTRUCCIONES: 
+          Borra todo el contenido de esta div y reemplázalo con tu código de embed.
+          Ejemplo YouTube:
+          <iframe width="100%" height="100%" src="https://www.youtube.com/embed/TU_VIDEO_ID?rel=0" frameborder="0" allowfullscreen style="position:absolute;inset:0;border-radius:12px;"></iframe>
+          Ejemplo Vimeo:
+          <iframe src="https://player.vimeo.com/video/TU_VIDEO_ID" width="100%" height="100%" frameborder="0" allowfullscreen style="position:absolute;inset:0;border-radius:12px;"></iframe>
+        -->
+        <div class="vsl-play">
+          <svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>
+        </div>
+        <div class="vsl-label">
+          <strong>📍 COLOCA TU VSL AQUÍ</strong>
+          Pega el código embed de tu video de YouTube, Vimeo o Wistia en esta sección
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUIÉN ES -->
+<section class="para-quien" id="para-quien">
+  <div class="container">
+    <p class="section-badge">¿Para quién es?</p>
+    <h2 class="section-title">Este curso es para ti si...</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🎨</div>
+        <h3>Eres principiante total</h3>
+        <p>No necesitas saber dibujar ni tener experiencia previa. Empezamos desde cero con técnicas de dibujo realista.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💉</div>
+        <h3>Ya tatúas pero quieres mejorar</h3>
+        <p>Tienes la máquina pero tus trabajos no alcanzan el nivel profesional que quieres. Aquí encontrarás el salto.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🐾</div>
+        <h3>Quieres dominar retratos y pelaje</h3>
+        <p>Los diseños de rostros humanos y pelaje animal son los más cotizados del mercado. Domínalos.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏆</div>
+        <h3>Quieres vivir del tatuaje</h3>
+        <p>Quieres convertir tu pasión en una carrera profesional y generar ingresos sostenibles desde tu arte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ APRENDERÁS -->
+<section class="aprende-section" id="aprende">
+  <div class="container">
+    <div class="aprende-grid">
+      <div>
+        <p class="section-badge">Contenido del Curso</p>
+        <h2 class="section-title">Todo lo que vas a <span>dominar</span></h2>
+        <p style="font-size:16px; color:#8a8078; line-height:1.7; margin-bottom:36px;">Método estructurado, paso a paso, que te lleva de no saber nada a producir tatuajes de nivel profesional.</p>
+        <ul class="aprende-list">
+          <li><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Fundamentos del dibujo realista desde cero</li>
+          <li><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Técnicas de sombreado y volumen</li>
+          <li><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Retrato realista: proporciones del rostro</li>
+          <li><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Tatuaje realista en piel: ojos, piel, cabello</li>
+          <li><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Pelaje animal: texturas y técnica de pelo</li>
+          <li><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Agujas, máquinas y setup profesional</li>
+          <li><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Cicatrización, cuidados y protocolo</li>
+          <li><span class="check"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Cómo cobrar y conseguir clientes</li>
+        </ul>
+      </div>
+      <div class="aprende-img-stack">
+        <!-- IMAGEN DE REFERENCIA: tatuaje realista de roster/pelaje -->
+        <div class="img-card" style="aspect-ratio: 4/5; display:flex; align-items:center; justify-content:center; background:linear-gradient(145deg, #1a1410 0%, #2a2018 50%, #1a1614 100%);">
+          <div style="text-align:center; padding:40px;">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.25; margin-bottom:16px;">
+              <rect width="80" height="80" rx="8" fill="#c9a84c"/>
+              <circle cx="40" cy="32" r="16" stroke="#c9a84c" stroke-width="2" fill="none" opacity="0.6"/>
+              <path d="M26 55 Q40 42 54 55" stroke="#c9a84c" stroke-width="2" fill="none" opacity="0.6"/>
+            </svg>
+            <p style="color:#5a4a30; font-size:13px; font-style:italic; line-height:1.8;">
+              📌 Coloca aquí una imagen<br>de un tatuaje realista<br>de tu portafolio
+            </p>
+          </div>
+        </div>
+        <div style="position:absolute; bottom:-20px; right:-20px; background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); border-radius:10px; padding:16px 20px; backdrop-filter:blur(8px);">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:32px; color:var(--gold); line-height:1;">500+</div>
+          <div style="font-size:12px; color:#8a8078; margin-top:4px;">alumnos formados</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA DE TRABAJOS (imágenes de referencia simuladas) -->
+<section class="galeria-section" id="galeria">
+  <div class="container">
+    <div class="galeria-intro">
+      <div>
+        <p class="section-badge">Trabajos de Alumnos</p>
+        <h2 class="section-title">Lo que lograrás<br><span>con el método</span></h2>
+      </div>
+      <p style="font-size:15px; color:#7a7068; max-width:300px; line-height:1.7;">Estos son resultados reales de estudiantes que empezaron desde cero.</p>
+    </div>
+
+    <!-- GALERÍA: Reemplaza los .mock-tattoo con tus <img> reales -->
+    <div class="galeria-grid">
+      <div class="galeria-item">
+        <!-- IMAGEN GRANDE: reemplaza con <img src="tu-imagen.jpg" class="galeria-img" alt="..."> -->
+        <div class="galeria-img" style="height:220px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px;">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.2;">
+            <rect width="48" height="48" rx="6" fill="#c9a84c"/>
+            <circle cx="24" cy="20" r="8" stroke="#c9a84c" stroke-width="1.5" fill="none" opacity="0.8"/>
+            <path d="M12 38 Q24 28 36 38" stroke="#c9a84c" stroke-width="1.5" fill="none" opacity="0.8"/>
+          </svg>
+          <span style="font-size:11px; color:#4a4038; font-style:italic;">📌 Tu imagen de trabajo aquí</span>
+        </div>
+        <div class="galeria-overlay"><span>Retrato realista — Alumna Andrea M.</span></div>
+      </div>
+      <div class="galeria-item">
+        <div class="galeria-img" style="display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px;">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.2;">
+            <ellipse cx="20" cy="20" rx="14" ry="16" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            <path d="M10 26 Q15 18 20 26 Q25 18 30 26" stroke="#c9a84c" stroke-width="1" fill="none" opacity="0.7"/>
+          </svg>
+          <span style="font-size:11px; color:#4a4038; font-style:italic;">📌 Pelaje animal</span>
+        </div>
+        <div class="galeria-overlay"><span>Pelaje realista — Alumno Carlos R.</span></div>
+      </div>
+      <div class="galeria-item" style="grid-row: span 2;">
+        <div class="galeria-img galeria-img-tall" style="display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px;">
+          <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.15;">
+            <circle cx="28" cy="22" r="12" stroke="#c9a84c" stroke-width="2" fill="none"/>
+            <path d="M14 46 Q28 34 42 46" stroke="#c9a84c" stroke-width="2" fill="none"/>
+            <circle cx="28" cy="22" r="4" fill="#c9a84c" opacity="0.3"/>
+          </svg>
+          <span style="font-size:12px; color:#4a4038; font-style:italic; text-align:center; padding:0 20px;">📌 Imagen vertical de<br>tatuaje completo aquí</span>
+        </div>
+        <div class="galeria-overlay"><span>Trabajo completo — Pieza gran formato</span></div>
+      </div>
+      <div class="galeria-item">
+        <div class="galeria-img" style="display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px;">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.2;">
+            <path d="M20 4 L36 36 L4 36 Z" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            <circle cx="20" cy="20" r="6" stroke="#c9a84c" stroke-width="1" fill="none" opacity="0.6"/>
+          </svg>
+          <span style="font-size:11px; color:#4a4038; font-style:italic;">📌 Diseño geométrico</span>
+        </div>
+        <div class="galeria-overlay"><span>Progreso 3 meses — Alumna Laura G.</span></div>
+      </div>
+    </div>
+
+    <p style="text-align:center; margin-top:32px; font-size:14px; color:#5a5048; font-style:italic;">
+      💡 <strong style="color:#8a7058;">Tip:</strong> Reemplaza los cuadros grises con fotos reales de tus alumnos tatuando o sus trabajos terminados.
+    </p>
+  </div>
+</section>
+
+<!-- ALUMNOS TATUANDO (Simulación academia) -->
+<section class="alumnos-section" id="alumnos">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:56px;">
+      <p class="section-badge">Comunidad</p>
+      <h2 class="section-title" style="text-align:center;">Alumnos que ya<br><span>están logrando resultados</span></h2>
+    </div>
+    <div class="alumnos-grid">
+      <!-- Alumno 1 -->
+      <div class="alumno-card">
+        <div class="alumno-img">
+          <!-- 📌 REEMPLAZA CON: <img src="alumno1.jpg" style="width:100%; height:100%; object-fit:cover;"> -->
+          <div class="svg-placeholder">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.2;">
+              <circle cx="30" cy="24" r="14" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+              <path d="M8 54 Q30 40 52 54" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            </svg>
+            <span class="alumno-img-label">📌 Foto de alumno tatuando</span>
+          </div>
+        </div>
+        <div class="alumno-info">
+          <div class="alumno-name">Valeria M.</div>
+          <div class="alumno-loc">📍 Bogotá, Colombia</div>
+          <div class="alumno-result">"Comencé sin saber dibujar, ahora tengo clientes"</div>
+        </div>
+      </div>
+      <!-- Alumno 2 -->
+      <div class="alumno-card">
+        <div class="alumno-img">
+          <div class="svg-placeholder">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.2;">
+              <circle cx="30" cy="24" r="14" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+              <path d="M8 54 Q30 40 52 54" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            </svg>
+            <span class="alumno-img-label">📌 Foto de alumno tatuando</span>
+          </div>
+        </div>
+        <div class="alumno-info">
+          <div class="alumno-name">Sebastián R.</div>
+          <div class="alumno-loc">📍 Medellín, Colombia</div>
+          <div class="alumno-result">"En 4 meses ya cobro por mis tatuajes"</div>
+        </div>
+      </div>
+      <!-- Alumno 3 -->
+      <div class="alumno-card">
+        <div class="alumno-img">
+          <div class="svg-placeholder">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.2;">
+              <circle cx="30" cy="24" r="14" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+              <path d="M8 54 Q30 40 52 54" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            </svg>
+            <span class="alumno-img-label">📌 Foto de alumno con trabajo</span>
+          </div>
+        </div>
+        <div class="alumno-info">
+          <div class="alumno-name">Andrea C.</div>
+          <div class="alumno-loc">📍 Cali, Colombia</div>
+          <div class="alumno-result">"El pelaje animal era mi sueño, ya lo domino"</div>
+        </div>
+      </div>
+      <!-- Alumno 4 -->
+      <div class="alumno-card">
+        <div class="alumno-img">
+          <div class="svg-placeholder">
+            <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.2;">
+              <circle cx="30" cy="24" r="14" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+              <path d="M8 54 Q30 40 52 54" stroke="#c9a84c" stroke-width="1.5" fill="none"/>
+            </svg>
+            <span class="alumno-img-label">📌 Foto de alumno tatuando</span>
+          </div>
+        </div>
+        <div class="alumno-info">
+          <div class="alumno-name">Diego F.</div>
+          <div class="alumno-loc">📍 Buenos Aires, Argentina</div>
+          <div class="alumno-result">"Chicle es el mejor profesor que he tenido"</div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:28px; font-size:14px; color:#5a5048; font-style:italic;">
+      💡 Coloca aquí fotos reales de tus alumnos en clase o con sus trabajos terminados.
+    </p>
+  </div>
+</section>
+
+<!-- TEMARIO -->
+<section class="temario-section" id="temario">
+  <div class="container">
+    <p class="section-badge">Programa completo</p>
+    <h2 class="section-title">El temario de<br><span>Artista Pro 2.0</span></h2>
+    <div class="modulos" style="margin-top:48px;">
+      <div class="modulo">
+        <div class="modulo-header">
+          <div class="modulo-num">1</div>
+          <span class="modulo-title">Fundamentos del Dibujo Realista</span>
+          <span class="modulo-tag tag-new">Módulo base</span>
+        </div>
+        <div class="modulo-body">
+          <span>Materiales y herramientas</span>
+          <span>Proporciones del rostro humano</span>
+          <span>Técnica de línea y trazo</span>
+          <span>Luz y sombra básica</span>
+          <span>Ejercicios de encuadre</span>
+          <span>Práctica guiada paso a paso</span>
+        </div>
+      </div>
+      <div class="modulo">
+        <div class="modulo-header">
+          <div class="modulo-num">2</div>
+          <span class="modulo-title">Retrato Realista Avanzado</span>
+          <span class="modulo-tag tag-hot">Más popular</span>
+        </div>
+        <div class="modulo-body">
+          <span>Ojos: iris, pupila y brillo</span>
+          <span>Nariz con volumen real</span>
+          <span>Labios y textura de piel</span>
+          <span>Cabello realista</span>
+          <span>Composición del retrato</span>
+          <span>Referencia fotográfica</span>
+        </div>
+      </div>
+      <div class="modulo">
+        <div class="modulo-header">
+          <div class="modulo-num">3</div>
+          <span class="modulo-title">Pelaje Animal desde Cero</span>
+        </div>
+        <div class="modulo-body">
+          <span>Estructura del pelo</span>
+          <span>Dirección y flujo del pelaje</span>
+          <span>Perros, gatos y felinos</span>
+          <span>Texturas cortas y largas</span>
+          <span>Ojos de animales</span>
+          <span>Fondos y composición</span>
+        </div>
+      </div>
+      <div class="modulo">
+        <div class="modulo-header">
+          <div class="modulo-num">4</div>
+          <span class="modulo-title">Introducción al Tatuaje Realista</span>
+        </div>
+        <div class="modulo-body">
+          <span>Tipos de máquinas y agujas</span>
+          <span>Setup de tu espacio de trabajo</span>
+          <span>Bioseguridad profesional</span>
+          <span>Primera práctica en piel</span>
+          <span>Densidades de tinta</span>
+          <span>Control de profundidad</span>
+        </div>
+      </div>
+      <div class="modulo">
+        <div class="modulo-header">
+          <div class="modulo-num">5</div>
+          <span class="modulo-title">Técnica Profesional en Piel</span>
+          <span class="modulo-tag tag-hot">Nivel pro</span>
+        </div>
+        <div class="modulo-body">
+          <span>Retrato tatuado paso a paso</span>
+          <span>Pelaje tatuado completo</span>
+          <span>Corrección y retoque</span>
+          <span>Trabajar con pieles difíciles</span>
+          <span>Cicatrización y cuidados</span>
+          <span>Fotografía del tatuaje final</span>
+        </div>
+      </div>
+      <div class="modulo">
+        <div class="modulo-header">
+          <div class="modulo-num">6</div>
+          <span class="modulo-title">Negocio y Carrera como Tatuador</span>
+        </div>
+        <div class="modulo-body">
+          <span>Cómo fijar tus precios</span>
+          <span>Portafolio que atrae clientes</span>
+          <span>Instagram para tatuadores</span>
+          <span>Gestión de citas</span>
+          <span>Atención al cliente</span>
+          <span>Escalar tu estudio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="testimonios-section" id="testimonios">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:56px;">
+      <p class="section-badge">Lo que dicen los alumnos</p>
+      <h2 class="section-title" style="text-align:center;">Historias reales de<br><span>transformación</span></h2>
+    </div>
+    <div class="testi-grid">
+      <!-- Testimonios de muestra (reemplaza con los reales) -->
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Llevaba meses buscando un curso que realmente explicara desde cero. Chicle lo hace diferente, te acompaña de verdad. En dos meses ya estaba haciendo mi primer retrato en piel.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">VM</div>
+          <div>
+            <div class="testi-name">Valeria Montoya</div>
+            <div class="testi-place">Bogotá · Alumna desde 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">La parte de pelaje animal es una locura de buena. Nunca pensé que iba a poder tatuar un golden retriever tan realista. El grupo de WhatsApp también ayuda muchísimo.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">CR</div>
+          <div>
+            <div class="testi-name">Carlos Rueda</div>
+            <div class="testi-place">Medellín · Alumno desde 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Empecé sin saber ni coger un lápiz bien. Hoy tengo lista de espera de clientes. Este curso me cambió la vida y no exagero. Vale cada peso invertido.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AG</div>
+          <div>
+            <div class="testi-name">Andrea García</div>
+            <div class="testi-place">Cali · Alumna desde 2023</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZONA PARA TUS TESTIMONIOS REALES -->
+      <div class="testi-placeholder">
+        <strong>📌 Aquí van tus testimonios reales</strong>
+        Pega aquí screenshots de WhatsApp, comentarios de Instagram, o mensajes de tus alumnos con resultados. Cuantos más, mejor.
+      </div>
+      <div class="testi-placeholder">
+        <strong>📌 Testimonio en video</strong>
+        Puedes incrustar aquí un video corto (30–60 seg) de un alumno contando su experiencia. Funciona muy bien para conversión.
+      </div>
+      <div class="testi-placeholder">
+        <strong>📌 Screenshot de mensaje</strong>
+        Una foto de WhatsApp o DM de Instagram agradeciendo los resultados genera mucha confianza. Súbela aquí como imagen.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOR -->
+<section class="autor-section" id="autor">
+  <div class="container">
+    <div class="autor-grid">
+      <div class="autor-img-container">
+        <!-- 📌 REEMPLAZA CON: <img src="chicle-foto.jpg" style="width:100%;height:100%;object-fit:cover;"> -->
+        <div class="autor-img-placeholder">
+          <div class="photo-icon">📸</div>
+          📌 Coloca aquí una<br>foto tuya profesional<br><br>
+          <span style="font-size:12px; color:#3a3028;">Ideal: foto tatuando o con tu equipo<br>Formato vertical recomendado</span>
+        </div>
+      </div>
+      <div>
+        <p class="section-badge">El Instructor</p>
+        <h2 class="autor-name">CHICLE<br>TATTOOS</h2>
+        <p class="autor-title">Artista de Tatuaje Realista · Educador Digital</p>
+        <p class="autor-bio">
+          Años de experiencia en tatuaje realista con especialización en retratos y pelaje animal. He formado a más de 500 alumnos en toda Latinoamérica a través de mi método paso a paso, accesible y sin rodeos.
+          <br><br>
+          Mi filosofía: cualquiera puede aprender a tatuar al nivel profesional si tiene el método correcto y el acompañamiento adecuado.
+        </p>
+        <ul class="autor-logros">
+          <li>Especialista en realismo: rostros y pelaje animal</li>
+          <li>Más de 500 alumnos formados exitosamente</li>
+          <li>Comunidad activa en WhatsApp incluida</li>
+          <li>Método probado desde cero hasta profesional</li>
+          <li>Actualizaciones constantes del contenido</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BONOS -->
+<section class="bonos-section" id="bonos">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:48px;">
+      <p class="section-badge">Lo que incluye</p>
+      <h2 class="section-title" style="text-align:center;">Bonos que se incluyen<br><span>sin costo extra</span></h2>
+    </div>
+    <div class="bonos-grid">
+      <div class="bono-card">
+        <div class="bono-icon">💬</div>
+        <div class="bono-tag">Bono #1</div>
+        <div class="bono-title">Comunidad WhatsApp</div>
+        <p class="bono-desc">Acceso al grupo de alumnos donde compartes avances, recibes feedback directo y te conectas con otros artistas en formación.</p>
+      </div>
+      <div class="bono-card">
+        <div class="bono-icon">📐</div>
+        <div class="bono-tag">Bono #2</div>
+        <div class="bono-title">Plantillas de Diseño</div>
+        <p class="bono-desc">Guías de proporciones, referencias de rostros y estructuras de pelaje para practicar desde el primer día.</p>
+      </div>
+      <div class="bono-card">
+        <div class="bono-icon">🎯</div>
+        <div class="bono-tag">Bono #3</div>
+        <div class="bono-title">Plan de práctica semanal</div>
+        <p class="bono-desc">Rutina estructurada de ejercicios para progresar de forma constante. Sabes exactamente qué practicar cada semana.</p>
+      </div>
+      <div class="bono-card">
+        <div class="bono-icon">📱</div>
+        <div class="bono-tag">Bono #4</div>
+        <div class="bono-title">Acceso de por vida</div>
+        <p class="bono-desc">Una sola compra, acceso ilimitado. Vuelve al material cuando quieras y recibe las actualizaciones futuras sin costo adicional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECIO / CTA PRINCIPAL -->
+<section class="precio-section" id="precio">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:56px;">
+      <p class="section-badge">Inversión</p>
+      <h2 class="section-title" style="text-align:center;">Empieza hoy tu<br><span>carrera como artista</span></h2>
+    </div>
+    <div class="precio-card">
+      <p class="precio-antes">Valor real: $497 USD</p>
+      <div>
+        <span class="precio-currency">$</span>
+        <span class="precio-now">197</span>
+        <span style="font-size:20px; color:var(--gold); margin-left:8px;">USD</span>
+      </div>
+      <p class="precio-note">Pago único · Acceso inmediato · Sin mensualidades</p>
+      <ul class="precio-includes">
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> 6 módulos completos de dibujo y tatuaje</li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> 80+ horas de contenido en video HD</li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Especialización en retratos y pelaje animal</li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Comunidad de alumnos en WhatsApp</li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Plantillas, referencias y plan de práctica</li>
+        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span> Acceso de por vida + actualizaciones</li>
+      </ul>
+
+      <!-- 🎯 REEMPLAZA EL HREF CON TU LINK DE PAGO (Hotmart, Gumroad, etc.) -->
+      <a href="#" class="cta-btn">
+        🎯 Quiero Ser Artista Pro — Comprar Ahora
+      </a>
+
+      <p class="garantia">🔒 Pago 100% seguro · Plataforma verificada</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:16px;">
+      <p class="section-badge">Preguntas frecuentes</p>
+      <h2 class="section-title" style="text-align:center;">Resolvemos tus<br><span>dudas</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <details>
+          <summary>¿Necesito experiencia previa para tomar el curso?</summary>
+          <p>No. El curso empieza desde cero absoluto. Aprenderás a dibujar antes de aprender a tatuar. No necesitas experiencia previa en dibujo ni en tatuaje.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>¿Cuánto tiempo tengo para completar el curso?</summary>
+          <p>El acceso es de por vida. Puedes avanzar a tu propio ritmo, sin presiones. Vuelve al material cuando necesites repasar algo.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>¿Necesito equipo de tatuaje para empezar?</summary>
+          <p>Los primeros módulos son de dibujo, así que solo necesitas un lápiz y papel. Para los módulos de tatuaje te explicamos exactamente qué equipo conseguir, dónde y cómo usarlo.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>¿En qué plataforma están los videos?</summary>
+          <p>Recibirás acceso inmediato a la plataforma del curso tras la compra. Puedes ver el contenido desde tu celular, tablet o computador en cualquier momento.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>¿El grupo de WhatsApp tiene soporte de Chicle?</summary>
+          <p>Sí. El grupo de la comunidad es activo y hay acompañamiento. Puedes compartir tus avances y recibir feedback de Chicle y del resto de alumnos.</p>
+        </details>
+      </div>
+      <div class="faq-item">
+        <details>
+          <summary>¿Cómo accedo después de comprar?</summary>
+          <p>Inmediatamente después del pago recibirás un correo con tu acceso. En menos de 5 minutos ya puedes empezar el primer módulo.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">CHICLE TATTOOS</div>
+  <p>Artista Pro 2.0 · Curso de Tatuaje Realista Paso a Paso<br>© 2024 Chicle Tattoos. Todos los derechos reservados.</p>
+  <div class="footer-links">
+    <a href="#">Términos y condiciones</a>
+    <a href="#">Política de privacidad</a>
+    <a href="#">Contacto</a>
+  </div>
+</footer>
+
+<!-- WhatsApp Flotante -->
+<a href="https://wa.me/TUNUMERO?text=Hola%2C%20quiero%20m%C3%A1s%20info%20sobre%20Artista%20Pro%202.0" class="wa-float" target="_blank" title="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.118.549 4.107 1.512 5.84L0 24l6.335-1.495A11.955 11.955 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.892 0-3.662-.519-5.168-1.42l-.37-.22-3.763.888.92-3.672-.24-.375A9.957 9.957 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+  </svg>
+</a>
+
+</body>
+</html>
